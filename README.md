@@ -7,15 +7,18 @@ A clean-room Android TV WebView shell for an Android 9 / API 28 television. On l
 - Android TV launcher entry (`LEANBACK_LAUNCHER`).
 - Internet access through Android WebView.
 - JavaScript, DOM storage and cookies enabled for normal website functionality.
-- D-pad and OK/Enter keys are passed to the webpage/WebView.
-- Back key navigates backward through website history, then exits the app.
-- A subtle blue focus outline is injected to help identify focused controls where the site supports keyboard focus.
+- D-pad navigation moves between visible links, buttons, form controls and recognized custom interactive elements; arrow keys scroll when there is no selectable item in that direction.
+- Newly added interactive elements are observed so dynamically loaded lists can participate in remote navigation.
+- A high-contrast yellow focus outline is applied temporarily to the currently focused webpage element.
+- OK/Enter activation is left to WebView's normal keyboard behavior so website controls and shortcuts continue to work.
+- Back closes fullscreen video or a detectable website interface when possible, then navigates backward through website history before exiting the app.
 
 ## Important limitations
 - This is a WebView wrapper, not a custom browser engine. Website layout, remote navigation, login, ads, video playback, subtitles and streaming behavior depend on the website and the Android System WebView installed on the TV.
+- WebView cannot reliably identify custom controls wired only through JavaScript event listeners without an interactive HTML element, ARIA role, `tabindex`, or `onclick` attribute. A website's own keyboard handlers can also take precedence, and custom menus may not expose a detectable close state.
 - Some websites are designed only for touchscreens or desktop/mobile browsers and may not be fully usable with a TV remote. If so, the site may need its own TV-friendly layout or permitted adjustments.
 - This project does not scrape the website, extract media URLs, bypass DRM, or circumvent access controls. It simply loads the public website in an embedded browser.
-- No APK is included and this project has not yet been compiled or tested on the target TV.
+- No APK is committed to the repository. A successful build does not replace testing D-pad behavior on the target TV and its installed Android System WebView.
 
 ## Build
 1. Install Android Studio on a Windows, macOS or Linux computer.
